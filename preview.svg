@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Mote Folio 主题预览">
+  <rect width="1200" height="750" fill="#f7f3ea"/>
+  <rect x="0" y="0" width="1200" height="112" fill="#fbf8f1"/>
+  <line x1="0" y1="112" x2="1200" y2="112" stroke="#ded6c8" stroke-width="2"/>
+  <rect x="88" y="42" width="36" height="36" rx="10" fill="#2b2925"/>
+  <text x="106" y="68" text-anchor="middle" fill="#f7f3ea" font-family="Georgia, serif" font-size="22">M</text>
+  <text x="144" y="66" fill="#2b2925" font-family="Georgia, serif" font-size="24">Mote</text>
+  <text x="1112" y="66" text-anchor="end" fill="#7a7468" font-family="sans-serif" font-size="18">文章 · 归档 · 关于</text>
+  <circle cx="600" cy="286" r="106" fill="#efe8da"/>
+  <circle cx="600" cy="286" r="74" fill="#2b2925"/>
+  <text x="600" y="306" text-anchor="middle" fill="#f7f3ea" font-family="Georgia, serif" font-size="62">M</text>
+  <text x="600" y="482" text-anchor="middle" fill="#2b2925" font-family="Georgia, serif" font-size="76">记录思考与日常</text>
+  <text x="600" y="548" text-anchor="middle" fill="#7a7468" font-family="sans-serif" font-size="24">保持好奇，持续记录。</text>
+  <rect x="486" y="620" width="228" height="52" rx="26" fill="none" stroke="#cfc5b4" stroke-width="2"/>
+  <text x="600" y="653" text-anchor="middle" fill="#7a7468" font-family="sans-serif" font-size="18">向下滚动阅读</text>
+</svg>

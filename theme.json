@@ -1,0 +1,30 @@
+{
+  "id": "folio",
+  "name": "Mote Folio",
+  "version": "1.0.0",
+  "author": "Mote",
+  "description": "Mote 官方主题，克制、清晰、适合长文阅读的书写空间。",
+  "preview": "preview.svg",
+  "repository": "usxs/mote-theme-folio",
+  "release_asset": "folio.zip",
+  "hero": {
+    "template": "hero.html",
+    "setting": "hero_enabled"
+  },
+  "settings": [
+    {
+      "key": "hero",
+      "label": "首页 Hero",
+      "description": "首次访问首页时展示的欢迎页，使用站点标题、描述和 Logo。",
+      "fields": [
+        {
+          "key": "hero_enabled",
+          "label": "启用首页 Hero",
+          "type": "boolean",
+          "default": true,
+          "help": "首页 Hero 每个浏览器只展示一次；关闭后首页直接展示文章列表。"
+        }
+      ]
+    }
+  ]
+}
