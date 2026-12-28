@@ -15,7 +15,7 @@ theme.json    主题元数据、设置表单 schema、Hero 能力声明
 index.html    公共页面壳（由 Mote 进行 SEO / 列表 / 正文 SSR 注入）
 error.html    公共错误页（Mote 错误响应使用）
 hero.html     首页 Hero 模板（由 Mote 通用 Hero 能力按需注入）
-preview.svg   后台预览图
+preview.png   后台预览图
 assets/       样式、脚本、封面与图标
 ```
 

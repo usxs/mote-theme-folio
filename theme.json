@@ -1,10 +1,10 @@
 {
   "id": "folio",
   "name": "Mote Folio",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": "Mote",
   "description": "Mote 官方主题，克制、清晰、适合长文阅读的书写空间。",
-  "preview": "preview.svg",
+  "preview": "preview.png",
   "repository": "usxs/mote-theme-folio",
   "release_asset": "folio.zip",
   "hero": {

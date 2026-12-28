@@ -7,5 +7,5 @@ cd "$ROOT"
 
 mkdir -p dist
 rm -f dist/folio.zip
-zip -q -r dist/folio.zip theme.json index.html error.html hero.html preview.svg assets -x '*.DS_Store'
+zip -q -r dist/folio.zip theme.json index.html error.html hero.html preview.png assets -x '*.DS_Store'
 echo "Built dist/folio.zip"
