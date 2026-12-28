@@ -1760,7 +1760,7 @@
       '<div class="skeleton sk-line sk-line-sm"></div>' +
       '<div class="skeleton sk-line sk-line-lg"></div>' +
       '<div class="skeleton sk-line sk-line-md"></div></div>' +
-      '<div class="skeleton" style="height:46px;border-radius:999px;max-width:460px;margin:22px 0 18px"></div>' +
+      '<div class="skeleton" style="height:46px;border-radius:999px;max-width:460px;margin:24px 0 16px"></div>' +
       '<div class="sk-group"><div class="skeleton sk-group-head"></div><div class="sk-grid">' +
       '<div class="skeleton sk-item"></div><div class="skeleton sk-item"></div>' +
       '<div class="skeleton sk-item"></div><div class="skeleton sk-item"></div></div></div>' +
@@ -1785,7 +1785,7 @@
     return '<div class="search-page"><div class="sk-page-head">' +
       '<div class="skeleton sk-line sk-line-sm"></div>' +
       '<div class="skeleton sk-line sk-line-lg"></div></div>' +
-      '<div class="skeleton" style="height:52px;border-radius:999px;margin-bottom:26px"></div>' +
+      '<div class="skeleton" style="height:52px;border-radius:999px;margin-bottom:24px"></div>' +
       '<div class="skeleton sk-line sk-line-md"></div>' +
       '<div class="sk-group"><div class="skeleton sk-line sk-line-sm"></div>' +
       '<div class="skeleton sk-para"></div><div class="skeleton sk-para"></div></div></div>';
@@ -4750,12 +4750,63 @@
     }
   }
 
+  var DETECTION_LEAD = '服务器运行状况与站点 HTTP 200 可用性一览，数据每 30 秒刷新。';
+
+  function detectionHead() {
+    var head = el('div', 'page-head');
+    // Keep the eyebrow, title and lead as direct children so the same
+    // elements continue their entrance animation after the SSR shell is
+    // upgraded in place.
+    head.append(
+      el('p', 'eyebrow', '检测'),
+      el('h1', 'page-title', '检测'),
+      el('p', 'page-lead', DETECTION_LEAD)
+    );
+    return head;
+  }
+
+  function prepareDetectionShell() {
+    var container = mainEl.querySelector('.container.detection-page');
+    if (container) {
+      var existingHead = null;
+      Array.prototype.slice.call(container.children).forEach(function (child) {
+        if (!existingHead && child.classList && child.classList.contains('page-head')) {
+          existingHead = child;
+        } else {
+          container.removeChild(child);
+        }
+      });
+      if (!existingHead) container.insertBefore(detectionHead(), container.firstChild);
+      return container;
+    }
+
+    var ssrShell = mainEl.querySelector('.state-page[data-page="detection"]');
+    if (ssrShell && ssrShell.parentElement && ssrShell.parentElement.classList.contains('container')) {
+      container = ssrShell.parentElement;
+      container.classList.add('probe-page', 'detection-page');
+      ssrShell.className = 'page-head';
+      ssrShell.removeAttribute('data-page');
+      return container;
+    }
+
+    container = el('div', 'container probe-page detection-page');
+    container.append(detectionHead());
+    mainEl.replaceChildren(container);
+    return container;
+  }
+
   async function renderDetection(ctx) {
     clearProbeTimer();
     var site = (state.site && state.site.site) || {};
     var modules = (state.site && state.site.modules) || {};
     var visible = detectionModules(site, modules);
-    var container = el('div', 'container probe-page detection-page');
+    var container = prepareDetectionShell();
+    var head = container.querySelector('.page-head');
+    var actions = head.querySelector('.state-actions');
+    if (!actions) {
+      actions = el('div', 'state-actions');
+      head.append(actions);
+    }
     var panelLink = el('a', 'probe-panel-link', '打开监控后台 ↗');
     panelLink.target = '_blank';
     panelLink.rel = 'noopener noreferrer';
@@ -4764,15 +4815,8 @@
       loadDetection(ctx, ui);
     }, true, true);
     refreshBtn.setAttribute('aria-label', '刷新检测数据');
-
-    container.append(pageHead({
-      eyebrow: '状态',
-      title: '检测',
-      lead: '服务器运行状况与站点 HTTP 可用性一览。',
-      actions: [panelLink, refreshBtn]
-    }));
-    mainEl.replaceChildren(container);
-    setPageMeta('检测', '服务器运行状况与站点 HTTP 可用性一览。');
+    actions.replaceChildren(panelLink, refreshBtn);
+    setPageMeta('检测', DETECTION_LEAD);
 
     if (!visible.any) {
       var disabled = el('div', 'empty-state');
@@ -5766,7 +5810,14 @@
       return;
     }
 
-    showSkeleton(skeletonFor(route));
+    if (route.name === 'detection') {
+      // Detection has its own stable page-head shell; never show the generic
+      // skeleton cards before it, otherwise the header visibly flashes.
+      mainEl.setAttribute('aria-busy', 'true');
+      prepareDetectionShell();
+    } else {
+      showSkeleton(skeletonFor(route));
+    }
     jumpToTop();
 
     try {
