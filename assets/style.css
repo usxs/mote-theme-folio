@@ -282,6 +282,29 @@ p,
   }
 }
 
+@keyframes first-paint-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* The server marks the active navigation item before the response is sent.
+   Hold #main back for two frames so that highlight paints first on full-page
+   navigation, then let the existing stagger animation handle the content.
+   The first-visit hero has its own morph timeline and must not be delayed. */
+html.js .site-main {
+  animation: first-paint-in 1ms linear 32ms backwards;
+}
+
+html:not(.hero-seen) body.has-hero .site-main {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .site-main {
+    animation: none;
+  }
+}
+
 :is(.page-head, .state-page[data-page="detection"], .article-header, .post-list, .sidebar, .moment-day-items, .comment-list, .search-results, .archive-list, .nav-groups, .nav-group[open] .nav-items, .friend-grid) > * {
   animation: stagger-in 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
 }
