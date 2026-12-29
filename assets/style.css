@@ -2919,7 +2919,7 @@ a.tag:hover {
   display: flex;
   align-items: stretch;
   gap: var(--space-3);
-  margin: var(--space-6) 0 0;
+  margin: var(--space-6) 0 var(--space-6);
 }
 
 .search-form-large .search-field {
@@ -2939,10 +2939,13 @@ a.tag:hover {
 }
 
 .search-summary {
-  min-height: 24px;
-  margin: var(--space-3) 0 var(--space-6);
+  margin: 0 0 var(--space-3);
   color: var(--muted);
   font-size: 13px;
+}
+
+.search-summary:empty {
+  display: none;
 }
 
 .search-group {
@@ -3042,6 +3045,7 @@ a.tag:hover {
 
 .search-hint,
 .search-empty {
+  margin: 0;
   padding: var(--space-10) var(--space-6);
   border: 0;
   border-radius: var(--radius-lg);
