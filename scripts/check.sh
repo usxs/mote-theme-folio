@@ -36,5 +36,5 @@ fi
 
 grep -q 'fonts/fonts.css?v={{MOTE_ASSET_VERSION}}' index.html
 grep -q 'fonts/fonts.css?v={{MOTE_ASSET_VERSION}}' error.html
-grep -q 'style.css?v=1.0.5' index.html
+grep -q 'style.css?v=1.0.6' index.html
 echo "Theme checks passed"
